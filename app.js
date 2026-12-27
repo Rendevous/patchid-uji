@@ -792,7 +792,7 @@ function byReleaseRecency(a, b) {
 
 var KATEGORI="Semua";
 function kategoriOf(p){var g=(GAME_INFO[p.slug]||["RPG"])[0];if(g.indexOf("Tactical")>=0)return "Strategi";if(g.indexOf("Simulasi")>=0)return "Simulasi";if(g.indexOf("Action")>=0)return "Aksi";return "RPG";}
-function renderKategori(){var old=document.getElementById("kategori-row");if(old)old.remove();var row=el("div","kategori-row");row.id="kategori-row";["Semua","RPG","Strategi","Simulasi","Aksi"].forEach(function(k){var b=el("button","kategori-btn"+(KATEGORI===k?" aktif":""),k);b.type="button";b.onclick=function(){KATEGORI=k;state.showAllDownloads=false;renderDownloads();};row.appendChild(b);});var grid=document.getElementById("download-grid");grid.parentNode.insertBefore(row,grid);}
+function renderKategori(){var old=document.getElementById("kategori-row");if(old)old.remove();var row=el("div","kategori-wrap");row.id="kategori-row";row.appendChild(el("h2","kategori-judul","Pilih genre"));var btnRow=el("div","kategori-row");row.appendChild(btnRow);["Semua","RPG","Strategi","Simulasi","Aksi"].forEach(function(k){var b=el("button","kategori-btn"+(KATEGORI===k?" aktif":""),k);b.type="button";b.onclick=function(){KATEGORI=k;state.showAllDownloads=false;renderDownloads();};btnRow.appendChild(b);});var grid=document.getElementById("download-grid");grid.parentNode.insertBefore(row,grid);}
 function renderDownloads() { renderKategori();
   var grid = document.getElementById("download-grid");
   grid.textContent = "";
