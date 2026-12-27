@@ -384,7 +384,7 @@ function render(p, stats, releases, builds, projects) {
       oc.appendChild(a);
     });
     view.appendChild(oc);
-    root.appendChild(view);
+    root.appendChild(view);var foot=el("div","gp-footer");foot.innerHTML='<div style="font-weight:800;font-size:20px">PATCH <span style="color:#8B5CF6">ID</span></div><p style="color:#94A3B8;margin:6px 0 0">Unofficial Fan Translation</p>';foot.style.cssText="border-top:1px solid #252D3D;margin-top:28px;padding:22px 0";root.appendChild(foot);
     var mx = 0, half = 0, dragging = false, startX = 0, startPos = 0, moved = 0, resumeAt = 0;
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function wrapX() { if (!half) half = oc.scrollWidth / 2; if (half) { if (mx <= -half) mx += half; if (mx > 0) mx -= half; } }
