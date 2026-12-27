@@ -389,8 +389,7 @@ function checksumBlock(d) {
   det.appendChild(el("summary", null, "Checksum"));
   var dl = el("dl");
   var rows = [
-    ["Ukuran patch", d.size, false],
-        ["CRC32 ISO hasil patch", d.crc32, true],
+            ["CRC32 ISO hasil patch", d.crc32, true],
     ["MD5 ISO asli yang dibutuhkan", d.md5Iso, true]
   ];
   rows.forEach(function (r) {
