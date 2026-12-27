@@ -477,7 +477,7 @@ Promise.all([
   if (!renderedCache) document.getElementById("game-root").textContent = "Data belum bisa dimuat. Coba segarkan halaman.";
 });
 (function(){try{if(localStorage.getItem('jujur-'+location.pathname))return;}catch(e){}
-var s=document.createElement('div');s.className='jujur-sheet';
+var st=document.createElement('style');st.textContent='.jujur-sheet{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#111;color:#fff;padding:20px;border-radius:20px 20px 0 0;transform:translateY(110%);transition:transform .35s}.jujur-sheet.open{transform:none}.jujur-sheet button{width:100%;padding:14px;border-radius:999px}';document.head.appendChild(st);var s=document.createElement('div');s.className='jujur-sheet';
 s.innerHTML='<h4>Jujur saja</h4><p>Terjemahan ini belum sempurna. Sebagian teks masih bahasa aslinya, dan mungkin ada dialog tidak sesuai atau typo. Bantu laporkan ya.</p><button type="button">Mengerti</button>';
 document.body.appendChild(s);setTimeout(function(){s.classList.add('open')},600);
 s.querySelector('button').onclick=function(){s.classList.remove('open');try{localStorage.setItem('jujur-'+location.pathname,'1')}catch(e){}};})();
